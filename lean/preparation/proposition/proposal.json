@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every pair of positive integers $m,n$, the rectangular grid satisfies",
+      "id": "positive-dimensions",
+      "lean_fragment": "    ∀ m n : Nat, 1 ≤ m → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $G_{m,n}$ are the pairs $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$. Two vertices are adjacent when one coordinate agrees and the other differs by one.",
+      "id": "rectangular-grid",
+      "lean_fragment": "      let Vertex := Fin m × Fin n\n      let adjacent (u v : Vertex) : Prop :=\n        (u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)) ∨\n        (u.2 = v.2 ∧ (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val))\n      let closedAdjacent (u v : Vertex) : Prop := u = v ∨ adjacent u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sub-quorum coloring with $k\\ge 1$ colors is an onto map $f\\colon S\\to\\{1,\\ldots,k\\}$ from a subset $S$ of the vertices. For every $v\\in S$, at least half of the vertices in its closed neighborhood that lie in $S$ have color $f(v)$. The closed neighborhood includes $v$ itself. The maximum attainable number of colors is $\\psi_{\\mathrm{sq}}(G_{m,n})$.",
+      "id": "sub-quorum-colors",
+      "lean_fragment": "      let colorCounts : Set Nat :=\n        {k | 0 < k ∧\n          ∃ (S : Finset Vertex) (color : S → Fin k),\n            Function.Surjective color ∧\n              ∀ v : S,\n                2 * (S.attach.filter (fun w : S =>\n                  closedAdjacent v.val w.val ∧ color w = color v)).card ≥\n                  (S.attach.filter (fun w : S => closedAdjacent v.val w.val)).card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\beta_2(G_{m,n})$ is the maximum size of a vertex subset whose induced subgraph has maximum degree at most one.",
+      "id": "two-independence",
+      "lean_fragment": "      let independentSizes : Set Nat :=\n        {k | ∃ S : Finset Vertex,\n          S.card = k ∧ ∀ v ∈ S, (S.filter (adjacent v)).card ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+      "id": "two-orientation-bound",
+      "lean_fragment": "      let orientedBound (height width : Nat) : Nat :=\n        ((height + 1) / 2) * ((2 * width + 2) / 3) + (height / 2) * (width / 3)\n      let bound := max (orientedBound m n) (orientedBound n m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+      "id": "two-attained-maxima",
+      "lean_fragment": "      IsGreatest colorCounts bound ∧ IsGreatest independentSizes bound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45175d6eb82aa8013b566f9bf04f385031c42311",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states both exact values for all positive side lengths using the original local rules. It requires both parameters to attain the same value and all admissible counts to obey its upper bound.",
+      "credit": "Rafik Sahbi posed the unrestricted conjecture, proved the periodic lower bound and gave exact results for paths, ladders and strips of heights three through seven. S. M. Hedetniemi, S. T. Hedetniemi, R. Laskar and H. M. Mulder introduced the sub-quorum coloring number.",
+      "motivation": "The conjecture asks whether the better of the horizontal and vertical periodic constructions determines the sub-quorum coloring number and the two-independence number of every rectangular grid.",
+      "statement": "Prove or disprove that for every pair of positive integers $m,n$, the rectangular grid satisfies\n\n$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+      "title": "Sahbi’s sub-quorum coloring conjecture for rectangular grids"
+    },
+    "zh": {
+      "contribution": "形式化目标对任意正整数边长保留两项参数的原始局部条件，要求同一个显式数值在两种定义下均可达到，并且能约束所有可行的计数。",
+      "credit": "Rafik Sahbi 提出任意边长的矩形格图猜想，证明周期下界，并给出路径、梯形格图和高度三至七的条带的精确值。S. M. Hedetniemi、S. T. Hedetniemi、R. Laskar 和 H. M. Mulder 引入了子法定人数染色数。",
+      "motivation": "这道猜想询问横向与纵向的周期构造中较优的一种，能否给出所有矩形格图的子法定人数染色数和二独立数。",
+      "statement": "证明或否定以下猜想。对任意正整数 $m,n$，矩形格图满足\n\n$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+      "title": "Sahbi 的矩形格图子法定人数染色猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-184607-F467-SahbiRectangularGridSubQuorumConjecture",
+  "review_scope": {
+    "boundary_cases": "The domain includes a single vertex, both orientations of paths and ladders, ties in the weak majority test and induced degree exactly one.",
+    "correspondence": {
+      "conclusion": "Both greatest attainable values equal the larger of the two oriented periodic counts displayed in the conjecture.",
+      "correspondence": "Shifting the vertex and color indices preserves the grid and color equalities. Finite filters count the specified neighborhoods, and natural number division gives the rounded factors.",
+      "definitions": "Section Two specifies open and closed neighborhoods and the induced degree condition. Its second definition gives the domain, surjectivity and weak majority for admissible partial colorings.",
+      "hypotheses": "The two side lengths are independently positive integers. Each graph has the complete product vertex set and unit-step adjacency along either coordinate.",
+      "reviewer": "site-review-X1sKyqgY0Q017Cxyk-dX2fHR4cbjTH8cqX7pBd6MCVE",
+      "scope": "The target covers Sahbi’s unrestricted rectangular grid conjecture. The paper separately poses the hypercube conjecture and complexity questions for arbitrary subgraphs.",
+      "source_statement": "The conjecture after Figure Three on page eight gives both exact values on full rectangular grids. Proposition Five dot Two supplies the quantifiers for the same grid family."
+    },
+    "dependencies": "The formulation uses elementary finite-set, function and natural-number notions from Mathlib. The source definitions and Proposition Five dot Two justify the correspondence.",
+    "domains": "The Lean domains are positive natural side lengths, pairs of finite grid coordinates, finite vertex sets and finite color types.",
+    "nonvacuity": "Every positive rectangle contains a vertex. A singleton realizes size one in both feasibility sets, and surjectivity and subset cardinality bound the sets by the grid cardinality.",
+    "preparer": "site-publication-45175d6eb82aa8013b566f9bf04f385031c42311",
+    "reviewer": "site-review-X1sKyqgY0Q017Cxyk-dX2fHR4cbjTH8cqX7pBd6MCVE",
+    "source_sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54",
+    "target_digest": "e1c6c2f5d3389c2c6247017d73e8f87d4b70384e41d6688553b6e41f36d997d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "Sub-quorum colorings of graphs, version one, page eight, the unrestricted grid conjecture after Theorem Five dot Five and Figure Three.",
+    "path": "README.md",
+    "prior_credit": "Hedetniemi, Hedetniemi, Laskar and Mulder introduced the sub-quorum coloring number in Problem Eleven of Quorum colorings of graphs. Sahbi proved the periodic lower bound, gave exact values for paths and ladders, and reported computer-assisted exact values for strips of heights three through seven.",
+    "revision": "45175d6eb82aa8013b566f9bf04f385031c42311",
+    "sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54"
+  },
+  "source_digest": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54",
+  "sources": {
+    "README.md": {
+      "sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ m n : Nat, 1 ≤ m → 1 ≤ n →\n      let Vertex := Fin m × Fin n\n      let adjacent (u v : Vertex) : Prop :=\n        (u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)) ∨\n        (u.2 = v.2 ∧ (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val))\n      let closedAdjacent (u v : Vertex) : Prop := u = v ∨ adjacent u v\n      let colorCounts : Set Nat :=\n        {k | 0 < k ∧\n          ∃ (S : Finset Vertex) (color : S → Fin k),\n            Function.Surjective color ∧\n              ∀ v : S,\n                2 * (S.attach.filter (fun w : S =>\n                  closedAdjacent v.val w.val ∧ color w = color v)).card ≥\n                  (S.attach.filter (fun w : S => closedAdjacent v.val w.val)).card}\n      let independentSizes : Set Nat :=\n        {k | ∃ S : Finset Vertex,\n          S.card = k ∧ ∀ v ∈ S, (S.filter (adjacent v)).card ≤ 1}\n      let orientedBound (height width : Nat) : Nat :=\n        ((height + 1) / 2) * ((2 * width + 2) / 3) + (height / 2) * (width / 3)\n      let bound := max (orientedBound m n) (orientedBound n m)\n      IsGreatest colorCounts bound ∧ IsGreatest independentSizes bound\n",
+    "state": "preparing",
+    "target_digest": "e1c6c2f5d3389c2c6247017d73e8f87d4b70384e41d6688553b6e41f36d997d8"
+  },
+  "target_id": "proposition"
+}
