@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-184607-F467-SahbiRectangularGridSubQuorumConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every pair of positive integers $m,n$, the rectangular grid satisfies\n\n$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+          "title": "Sahbi’s sub-quorum coloring conjecture for rectangular grids",
+          "value": "The conjecture would determine two extremal parameters for every rectangular grid and establish the optimality of the periodic construction allowing either orientation."
+        },
+        "zh": {
+          "statement": "证明或否定以下猜想。对任意正整数 $m,n$，矩形格图满足\n\n$$\n\\psi_{\\mathrm{sq}}(G_{m,n}) = \\beta_2(G_{m,n})\n= \\max\\!\\left\\{\n\\left\\lceil\\frac{m}{2}\\right\\rceil\\left\\lceil\\frac{2n}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{m}{2}\\right\\rfloor\\left\\lfloor\\frac{n}{3}\\right\\rfloor,\n\\quad\n\\left\\lceil\\frac{n}{2}\\right\\rceil\\left\\lceil\\frac{2m}{3}\\right\\rceil\n+ \\left\\lfloor\\frac{n}{2}\\right\\rfloor\\left\\lfloor\\frac{m}{3}\\right\\rfloor\n\\right\\}.\n$$",
+          "title": "Sahbi 的矩形格图子法定人数染色猜想",
+          "value": "猜想若成立，将确定每个矩形格图的两个极值参数，并证明在横纵两个方向中取较优者的周期构造达到最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "Sub-quorum colorings of graphs, version one, page eight, the unrestricted grid conjecture after Theorem Five dot Five and Figure Three.",
+        "path": "README.md",
+        "prior_credit": "Hedetniemi, Hedetniemi, Laskar and Mulder introduced the sub-quorum coloring number in Problem Eleven of Quorum colorings of graphs. Sahbi proved the periodic lower bound, gave exact values for paths and ladders, and reported computer-assisted exact values for strips of heights three through seven.",
+        "revision": "45175d6eb82aa8013b566f9bf04f385031c42311",
+        "sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54"
+      },
+      "state": "preparing",
+      "target_digest": "e1c6c2f5d3389c2c6247017d73e8f87d4b70384e41d6688553b6e41f36d997d8"
+    }
+  }
 }
