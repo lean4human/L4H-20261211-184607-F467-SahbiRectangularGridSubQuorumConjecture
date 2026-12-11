@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either side length can be one, including the single-vertex rectangle. Zero dimensions are outside Proposition Five dot Two.",
+      "clause": "positive-dimensions",
+      "conclusion": "Both greatest-element assertions apply after introducing the two dimensions and their positivity assumptions.",
+      "definitions": "Natural numbers subject to both lower bounds represent exactly the positive side lengths in the source.",
+      "dependencies": "Proposition Five dot Two gives the explicit universal quantifier for the same grid family used by the conjecture.",
+      "hypotheses": "Each side length is at least one. There is no imposed order, parity or relation between the two lengths.",
+      "nonvacuity": "The positivity premises admit one row and one column and every larger ordered pair of positive side lengths.",
+      "quantifiers": "The claim quantifies independently over all positive integer row counts and all positive integer column counts.",
+      "scope_and_credit": "Rafik Sahbi states the unrestricted version on page eight. The preceding fixed-height results provide evidence for that claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no wraparound. A dimension of one supplies no edges in that coordinate direction.",
+      "clause": "rectangular-grid",
+      "conclusion": "The adjacency alternatives give exactly the horizontal and vertical edges. Closed adjacency also includes the vertex itself.",
+      "definitions": "The finite product is the one-based vertex set in Proposition Five dot Two after subtracting one from each coordinate.",
+      "dependencies": "The vertex set and the horizontal and vertical edges are given in the construction of Proposition Five dot Two.",
+      "hypotheses": "An edge keeps one finite coordinate fixed and changes the other by exactly one, in either direction.",
+      "nonvacuity": "The first index in each nonempty coordinate range gives a vertex, even when both dimensions equal one.",
+      "quantifiers": "The adjacency predicate applies to every pair of vertices of each grid selected by the outer side-length quantifiers.",
+      "scope_and_credit": "The graph is the full rectangular square grid used by Sahbi. Its colored domain may be an arbitrary vertex subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated colored vertex qualifies. A tie at exactly one half is allowed and uncolored neighbors contribute neither count.",
+      "clause": "sub-quorum-colors",
+      "conclusion": "Doubling the count of same-color vertices and comparing it from below with the full colored closed-neighborhood count gives exactly the weak majority test.",
+      "definitions": "Labels inhabit a finite type of the stated size. Renumbering the labels preserves surjectivity and all color equalities.",
+      "dependencies": "Definition Two dot Two specifies the weak majority and Section Two specifies the closed neighborhood. The finite filters count the stated vertices.",
+      "hypotheses": "The weak majority is evaluated in the closed neighborhood restricted to the colored set. The center occurs once in both counts.",
+      "nonvacuity": "A positive grid admits a one-color singleton domain. Surjectivity bounds the number of colors by the grid cardinality.",
+      "quantifiers": "For each candidate positive color count, a colored vertex set and an onto labeling must exist and satisfy the rule at every colored vertex.",
+      "scope_and_credit": "Sahbi defines the partial coloring and credits the original introduction of the parameter to the authors of Quorum colorings of graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set has size zero, a singleton qualifies and an adjacent pair is permitted by the bound.",
+      "clause": "two-independence",
+      "conclusion": "The set of candidate sizes is exactly the collection of cardinalities over which the source maximizes two-independence.",
+      "definitions": "The open-neighbor count in the chosen finite set equals the degree in the subgraph induced by that set.",
+      "dependencies": "Section Two defines two-independence by the induced degree bound. The grid edge relation supplies those induced degrees.",
+      "hypotheses": "Each member has at most one neighbor in the same set. The open adjacency relation excludes the center.",
+      "nonvacuity": "Every positive grid contains a singleton witness and the total number of vertices bounds every admissible size.",
+      "quantifiers": "A candidate size must be realized by some vertex set and the degree bound is required at every vertex of that set.",
+      "scope_and_credit": "The two-independence number is the second parameter in Sahbi’s conjecture and is evaluated on the same grid as the coloring number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rounding identities cover even and odd lengths and all residues modulo three, including a side of length one.",
+      "clause": "two-orientation-bound",
+      "conclusion": "Each candidate sums a product of two ceilings and a product of two floors. Their maximum is the displayed right-hand side.",
+      "definitions": "Adding one to the height before dividing by two gives its ceiling factor. Adding two to twice the width before dividing by three gives the other ceiling factor.",
+      "dependencies": "Page eight gives both products explicitly. Proposition Five dot Two obtains the second candidate by interchanging rows and columns.",
+      "hypotheses": "Natural number division gives the two floor factors with no offset. The denominators are the fixed positive integers two and three.",
+      "nonvacuity": "The formula gives a natural number for every admissible rectangle. Proposition Five dot Two gives the periodic construction for the lower bound.",
+      "quantifiers": "The expression is evaluated at every ordered positive pair of lengths and its second orientation swaps those lengths.",
+      "scope_and_credit": "Both orientations are part of Sahbi’s unrestricted formula. The fixed-height strip results cover cases of this same bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-vertex grid gives the common value one. Either of the two dimensions may be one throughout the universally quantified claim.",
+      "clause": "two-attained-maxima",
+      "conclusion": "The coloring number equals the explicit bound and the two-independence number also equals that bound, giving the complete chained equality.",
+      "definitions": "A greatest element belongs to its set and bounds every member of that set from above. The same explicit value is used for the two sets.",
+      "dependencies": "Theorem Three dot One and Proposition Five dot Two establish the lower-bound direction. The target also imposes the upper bounds.",
+      "hypotheses": "Both witnesses satisfy their own admissibility predicate and use the fixed grid and the same evaluation of the formula.",
+      "nonvacuity": "Both sets are nonempty and bounded. The greatest-element assertions also require witnesses attaining the prescribed value.",
+      "quantifiers": "For each admissible pair of dimensions the conjunction asserts a greatest element for each of the two attainable-value sets.",
+      "scope_and_credit": "The complete page-eight assertion belongs to Sahbi. The registered Trureturing declaration concerns his separately stated Boolean hypercube conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3bd52bce1727bed49693b14667762f0b0e2cbbf7e8e315ecddc80a0cc02fb336",
+  "repository": "lean4human/L4H-20261211-184607-F467-SahbiRectangularGridSubQuorumConjecture",
+  "reviewer_operation": "site-review-X1sKyqgY0Q017Cxyk-dX2fHR4cbjTH8cqX7pBd6MCVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page-eight conjecture gives one chained equality on full rectangular grids. Proposition Five dot Two specifies the positive side lengths and coordinate ranges for those same grids. Section Two supplies the two maximization domains. The frozen proposition retains both positivity conditions, both graph coordinates, the full feasibility predicates, and both orientations of the bound. The pair of greatest-element assertions requires attainment and upper bounds for both parameters and gives the complete equality.",
+  "source_digest": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54",
+  "target_id": "proposition"
+}
