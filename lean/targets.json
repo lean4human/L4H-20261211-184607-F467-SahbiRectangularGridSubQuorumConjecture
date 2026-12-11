@@ -24,6 +24,30 @@
           "value": "猜想若成立，将确定每个矩形格图的两个极值参数，并证明在横纵两个方向中取较优者的周期构造达到最优。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes a single vertex, both orientations of paths and ladders, ties in the weak majority test and induced degree exactly one.",
+        "correspondence": {
+          "conclusion": "Both greatest attainable values equal the larger of the two oriented periodic counts displayed in the conjecture.",
+          "correspondence": "Shifting the vertex and color indices preserves the grid and color equalities. Finite filters count the specified neighborhoods, and natural number division gives the rounded factors.",
+          "definitions": "Section Two specifies open and closed neighborhoods and the induced degree condition. Its second definition gives the domain, surjectivity and weak majority for admissible partial colorings.",
+          "hypotheses": "The two side lengths are independently positive integers. Each graph has the complete product vertex set and unit-step adjacency along either coordinate.",
+          "reviewer": "site-review-X1sKyqgY0Q017Cxyk-dX2fHR4cbjTH8cqX7pBd6MCVE",
+          "scope": "The target covers Sahbi’s unrestricted rectangular grid conjecture. The paper separately poses the hypercube conjecture and complexity questions for arbitrary subgraphs.",
+          "source_statement": "The conjecture after Figure Three on page eight gives both exact values on full rectangular grids. Proposition Five dot Two supplies the quantifiers for the same grid family."
+        },
+        "dependencies": "The formulation uses elementary finite-set, function and natural-number notions from Mathlib. The source definitions and Proposition Five dot Two justify the correspondence.",
+        "domains": "The Lean domains are positive natural side lengths, pairs of finite grid coordinates, finite vertex sets and finite color types.",
+        "evidence": {
+          "audit_sha256": "83e3d453abe2b9e4baed8f905e958214e8db7c8ca9cef0a368b11f6ba636d88e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3bd52bce1727bed49693b14667762f0b0e2cbbf7e8e315ecddc80a0cc02fb336"
+        },
+        "nonvacuity": "Every positive rectangle contains a vertex. A singleton realizes size one in both feasibility sets, and surjectivity and subset cardinality bound the sets by the grid cardinality.",
+        "preparer": "site-publication-45175d6eb82aa8013b566f9bf04f385031c42311",
+        "reviewer": "site-review-X1sKyqgY0Q017Cxyk-dX2fHR4cbjTH8cqX7pBd6MCVE",
+        "source_sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54",
+        "target_digest": "e1c6c2f5d3389c2c6247017d73e8f87d4b70384e41d6688553b6e41f36d997d8"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "45175d6eb82aa8013b566f9bf04f385031c42311",
         "sha256": "9d45aa91bd573147d10cd62cc623505033989314d4b9166c1bbd7570b6319f54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1c6c2f5d3389c2c6247017d73e8f87d4b70384e41d6688553b6e41f36d997d8"
     }
   }
